@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>股票查詢</title>
+</head>
+<body>
+    <h2>查詢股票價格</h2>
+    <form method="post">
+        <label>股票代號：</label>
+        <input type="text" name="ticker" placeholder="例如：1519.TW" required>
+        <button type="submit">查詢</button>
+    </form>
+
+    {% if price %}
+    {% if plot_url %}
+    <h3>近一個月股價走勢圖：</h3>
+    <img src="data:image/png;base64,{{ plot_url }}" alt="股價圖表">
+    {% endif %}
+
+        <p>【{{ ticker }}】的最新收盤價為：<strong>{{ price }}</strong></p>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
