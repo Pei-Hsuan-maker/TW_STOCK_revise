@@ -6,3 +6,9 @@ venv/
 *.zip
 output.csv
 cron_log.txt
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+stock_report_render/
