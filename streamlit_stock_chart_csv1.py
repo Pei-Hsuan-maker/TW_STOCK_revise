@@ -10,7 +10,7 @@ st.title("📊 多檔股票走勢圖（原始 / 標準化 切換 + 漲跌排行�
 symbols = st.multiselect(
     "請選擇股票代碼：",
     ["1519.TW", "2330.TW", "0050.TW", "1609.TW"],
-    default=["1519.TW", "2330.TW"]
+    default=["1519.TW", "2330.TW", "0050.TW", "1609.TW"]
 )
 
 days = st.slider("查詢最近 N 天", min_value=7, max_value=180, value=30)
@@ -62,13 +62,6 @@ fig = px.line(
 fig.update_layout(hovermode="x unified")
 st.plotly_chart(fig, use_container_width=True)
 
-# 漲跌幅排行榜
-st.subheader("📊 漲跌幅排行榜")
-last_row = merged_df.iloc[-1]
-first_row = merged_df.iloc[0]
-change_df = ((last_row - first_row) / first_row * 100).sort_values(ascending=False)
-change_df = change_df.round(2).rename("漲跌幅 (%)").to_frame()
-st.dataframe(change_df)
 
 import io
 

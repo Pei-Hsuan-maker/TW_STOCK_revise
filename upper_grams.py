@@ -22,10 +22,10 @@ plt.figure(figsize=(10, 5))
 x = df['date']
 y1 = df['sales']
 y2 = df['clicks']
-plt.plot(df['date'], df['sales'], x, y1, color= 'blue', marker='o', label='銷售額')
+plt.plot(df['date'], df['sales'], x, y1, color= 'blue', marker='o', label='銷貨額')
 plt.plot(df['date'], df['clicks'], x, y2, color = 'orange', marker='s', label='點擊數', linestyle='--')
 
-plt.title("銷售額與點擊數變化")
+plt.title("銷貨額與點擊數變化")
 plt.xlabel("日期")
 plt.ylabel("數值")
 
@@ -40,7 +40,7 @@ plt.legend()
 plt.grid(True)
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519.png", dpi=300)
+plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519_1.png", dpi=300)
 plt.close()
              
 # ========== 🏷️ 2. 加註最高銷售點 ==========
@@ -49,35 +49,35 @@ plt.plot(df['date'], df['sales'], label='銷售額', marker='o')
 max_idx = df['sales'].idxmax()
 max_date = df.loc[max_idx, 'date']
 max_value = df.loc[max_idx, 'sales']
-plt.annotate(f"最高銷售: {max_value}", 
+plt.annotate(f"最高銷貨: {max_value}", 
              xy=(max_date, max_value), 
              xytext=(max_date, max_value + 100), 
              arrowprops=dict(facecolor='red', shrink=0.05))
-plt.title("標記最高銷售額")
+plt.title("標記最高銷貨額")
 plt.xlabel("日期")
-plt.ylabel("銷售額")
+plt.ylabel("銷貨額")
 plt.grid(True)
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519.png", dpi=300)
+plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519_2.png", dpi=300)
 plt.close()
 
 # ========== 🔺 3. 動態色彩長條圖（漲=綠，跌=紅） ==========
 plt.figure(figsize=(10, 5))
 colors = ['green' if i > 0 else 'red' for i in df['sales'].diff().fillna(0)]
 plt.bar(df['date'], df['sales'], color=colors)
-plt.title("銷售漲跌長條圖")
+plt.title("銷貨漲跌長條圖")
 plt.xlabel("日期")
-plt.ylabel("銷售額")
+plt.ylabel("銷貨額")
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519.png", dpi=300)
+plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519_3.png", dpi=300)
 plt.close()
 
 # ========== 🔁 4. 雙軸圖：銷售 vs 點擊 ==========
 fig, ax1 = plt.subplots(figsize=(10, 5))
 ax1.set_xlabel('日期')
-ax1.set_ylabel('銷售額', color='blue')
+ax1.set_ylabel('銷貨額', color='blue')
 ax1.plot(df['date'], df['sales'], color='blue', label='銷售額', marker='o')
 ax1.tick_params(axis='y', labelcolor='blue')
 
@@ -86,10 +86,10 @@ ax2.set_ylabel('點擊數', color='orange')
 ax2.plot(df['date'], df['clicks'], color='orange', label='點擊數', marker='s', linestyle='--')
 ax2.tick_params(axis='y', labelcolor='orange')
 
-plt.title("雙軸圖：銷售 vs 點擊")
+plt.title("雙軸圖：銷貨 vs 點擊")
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519.png", dpi=300)
+plt.savefig("/Users/peihsuan/Desktop/tw_stock/Airflow/chart_1519_4.png", dpi=300)
 plt.close()
 
 def generate_report():
